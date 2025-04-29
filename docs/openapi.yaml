@@ -1,0 +1,218 @@
+openapi: 3.0.3
+info:
+  title: Course Service API
+  description: API for Be-prog Platform course service.
+  version: 1.0.0
+
+paths:
+  /course/module:
+    get:
+      summary: Get course module
+      operationId: courseModule
+      tags:
+        - course
+      parameters:
+        - $ref: '#/components/parameters/userId'
+        - $ref: '#/components/parameters/moduleId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModuleDto'
+        '500':
+          description: Internal server error.
+
+  /course/subchapter:
+    get:
+      summary: Get course subchapter for user
+      operationId: courseSubchapter
+      tags:
+        - course
+      parameters:
+        - $ref: '#/components/parameters/userId'
+        - $ref: '#/components/parameters/moduleId'
+        - $ref: '#/components/parameters/subchapterId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubchapterDto'
+        '500':
+          description: Internal server error.
+
+components:
+  parameters:
+    userId:
+      description: ID пользователя
+      example: "todo"
+      in: query
+      name: user_id
+      required: true
+      schema:
+        type: string
+    moduleId:
+      description: ID модуля
+      example: "todo"
+      in: query
+      name: module_id
+      required: true
+      schema:
+        type: string
+        format: uuid
+    subchapterId:
+      description: ID подглавы
+      example: "todo"
+      in: query
+      name: subchapter_id
+      required: true
+      schema:
+        type: string
+        format: uuid
+
+  schemas:
+    ModuleDto:
+      type: object
+      required:
+        - id
+        - title
+        - chapters
+        - progress
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        chapters:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChapterDto'
+        progress:
+          $ref: '#/components/schemas/ModuleProgressDto'
+
+    ChapterDto:
+      type: object
+      required:
+        - id
+        - title
+        - subchapters
+        - progress
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        subchapters:
+          type: array
+          items:
+            $ref: '#/components/schemas/SubchapterShortDto'
+        progress:
+          $ref: '#/components/schemas/ProgressDto'
+
+    SubchapterShortDto:
+      type: object
+      required:
+        - id
+        - title
+        - progress
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        progress:
+          $ref: '#/components/schemas/ProgressDto'
+
+    SubchapterDto:
+      type: object
+      required:
+        - id
+        - title
+        - lessons
+        - progress
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        lessons:
+          type: array
+          items:
+            $ref: '#/components/schemas/LessonDto'
+        progress:
+          $ref: '#/components/schemas/ProgressDto'
+
+    LessonDto:
+      type: object
+      required:
+        - id
+        - title
+        - type
+        - status
+        - content
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        type:
+          type: string
+          enum:
+            - lecture
+            - test
+            - input
+            - code
+            - mentor_review
+        content:
+          type: string
+        completedAt:
+          type: string
+
+    ModuleProgressDto:
+      type: object
+      required:
+        - currentSubchapter
+        - currentLessonId
+        - progress
+      properties:
+        currentSubchapter:
+          $ref: '#/components/schemas/SubchapterDto'
+        currentLessonId:
+          type: string
+          format: uuid
+        progress:
+          $ref: '#/components/schemas/ProgressDto'
+
+    ProgressDto:
+      type: object
+      required:
+        - completed
+        - total
+      properties:
+        completed:
+          type: number
+        total:
+          type: number
+
+
+
+  requestBodies:
+    todo:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - path
+            properties:
+              path:
+                type: string
