@@ -43,6 +43,98 @@ paths:
                 $ref: '#/components/schemas/SubchapterDto'
         '500':
           description: Internal server error.
+  #status API
+  /status:
+    get:
+      summary: Get all status.
+      tags:
+        - status
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Status'
+        '500':
+          description: Internal server error.
+    post:
+      summary: Create status
+      tags:
+        - status
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatusCreate'
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Status'
+        '400':
+          description: Invalid data
+        '500':
+          description: Internal server error
+  /status/{id}:
+    get:
+      parameters:
+        - $ref: '#/components/parameters/statusId'
+      summary: Get status by status id.
+      tags:
+        - status
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Status'
+        '404':
+          description: Status not found
+        '500':
+          description: Internal server error.
+    put:
+      parameters:
+        - $ref: '#/components/parameters/statusId'
+      summary: Update status
+      tags:
+        - status
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatusUpdate'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Status'
+        '404':
+          description: Status not found
+        '500':
+          description: Internal server error.
+    delete:
+      parameters:
+        - $ref: '#/components/parameters/statusId'
+      summary: Delete status
+      tags:
+        - status
+      responses:
+        '204':
+          description: Status deleted
+        '404':
+          description: Status not found
+        '500':
+          description: Internal server error
 
 components:
   parameters:
@@ -68,6 +160,15 @@ components:
       example: "todo"
       in: query
       name: subchapter_id
+      required: true
+      schema:
+        type: string
+        format: uuid
+    statusId:
+      description: ID статуса
+      example: "550e8400-e29b-41d4-a716-446655440000"
+      in: path
+      name: id
       required: true
       schema:
         type: string
@@ -201,7 +302,82 @@ components:
           type: number
         total:
           type: number
+    Status:
+      type: object
+      required:
+        - id
+        - date
+        - text
+        - userId
+        - moduleId
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: "550e8400-e29b-41d4-a716-446655440000"
+        date:
+          type: string
+          format: date-time
+          example: "2025-04-30"
+        text:
+          type: string
+          example: "Complited task"
+        userId:
+          type: string
+          format: uuid
+          example: "550e8400-e29b-41d4-a716-446655440000"
+        moduleId:
+          type: string
+          format: uuid
+          example: "550e8400-e29b-41d4-a716-446655440000"
 
+    StatusCreate:
+      type: object
+      required:
+        - date
+        - text
+        - userId
+        - moduleId
+      properties:
+        date:
+          type: string
+          format: date-time
+          example: "2025-04-30"
+        text:
+          type: string
+          example: "Complited task"
+        userId:
+          type: string
+          format: uuid
+          example: "550e8400-e29b-41d4-a716-446655440000"
+        moduleId:
+          type: string
+          format: uuid
+          example: "550e8400-e29b-41d4-a716-446655440000"
+
+    StatusUpdate:
+      type: object
+      required:
+        - date
+        - text
+        - userId
+        - moduleId
+      properties:
+        date:
+          type: string
+          format: date-time
+          example: "2025-04-30"
+        text:
+          type: string
+          example: "Complited task"
+        userId:
+          type: string
+          format: uuid
+          example: "550e8400-e29b-41d4-a716-446655440000"
+        moduleId:
+          type: string
+          format: uuid
+          example: "550e8400-e29b-41d4-a716-446655440000"
 
 
   requestBodies:
