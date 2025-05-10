@@ -9,5 +9,4 @@ public record StatusDto (
     String text,
     UUID userId,
     UUID moduleId
-
 ){}

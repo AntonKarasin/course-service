@@ -9,6 +9,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface StatusRepository extends CrudRepository<Status, UUID> {
-    @Query("SELECT st FROM Status st WHERE st.userId = :userId")
-    Optional<Status> findByUserId(@Param("userId") UUID userId);
+    @Query("SELECT st FROM Status st WHERE st.id = :id")
+    Optional<Status> findByUserId(@Param("id") UUID id);
 }

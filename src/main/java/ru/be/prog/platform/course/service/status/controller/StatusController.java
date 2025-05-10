@@ -21,21 +21,20 @@ public class StatusController {
     public StatusController(StatusRepository repository) {
         this.repository = repository;
     }
-    // GET /status
     @GetMapping
+    @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<List<Status>> getAll() {
         return ResponseEntity.ok((List<Status>) repository.findAll());
     }
 
-    // GET /status/{id}
     @GetMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<Status> getById(@PathVariable UUID id) {
         return repository.findByUserId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // POST /status
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public ResponseEntity<Status> create(@RequestBody Status status) {
@@ -45,8 +44,8 @@ public class StatusController {
                 .body(saved);
     }
 
-    // PUT /status/{id}
     @PutMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<Status> update(
             @PathVariable UUID id,
             @RequestBody Status status
@@ -54,11 +53,10 @@ public class StatusController {
         if (!repository.existsById(id)) {
             return ResponseEntity.notFound().build();
         }
-        status.setId(id); // Убедимся, что ID совпадает
+        status.setId(id);
         return ResponseEntity.ok(repository.save(status));
     }
 
-    // DELETE /status/{id}
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public ResponseEntity<Void> delete(@PathVariable UUID id) {
