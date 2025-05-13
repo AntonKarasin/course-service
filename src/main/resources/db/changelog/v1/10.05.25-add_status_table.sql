@@ -1,5 +1,5 @@
 --liquibase formatted sql
---changeset an.bogdanov:init
+--changeset d.novikov:init
 
 --Таблица статусов
 CREATE TABLE statuses(

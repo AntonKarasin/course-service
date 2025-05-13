@@ -1,13 +1,15 @@
 package ru.be.prog.platform.course.service.status.controller;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import ru.be.prog.platform.course.service.status.module.dto.StatusDto;
 import ru.be.prog.platform.course.service.status.module.entity.Status;
-import ru.be.prog.platform.course.service.status.repository.StatusRepository;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
+import ru.be.prog.platform.course.service.status.service.StatusService;
 
 import java.net.URI;
 import java.util.List;
@@ -15,55 +17,53 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/status")
+@RequiredArgsConstructor
 public class StatusController {
-    private final StatusRepository repository;
+    private final StatusService service;
 
-    public StatusController(StatusRepository repository) {
-        this.repository = repository;
-    }
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<List<Status>> getAll() {
-        return ResponseEntity.ok((List<Status>) repository.findAll());
+        return ResponseEntity.ok(service.findAllStatuses());
     }
 
     @GetMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public ResponseEntity<Status> getById(@PathVariable UUID id) {
-        return repository.findByUserId(id)
+    public ResponseEntity<StatusDto> getById(@PathVariable UUID id) {
+        return service.findStatusByUserId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ResponseEntity<Status> create(@RequestBody Status status) {
-        Status saved = repository.save(status);
+    public ResponseEntity<StatusDto> create(@RequestBody Status status) {
+        StatusDto saved = service.createStatus(status);
         return ResponseEntity
-                .created(URI.create("/status/" + saved.getId()))
+                .created(URI.create("/status/" + status.getId()))
                 .body(saved);
     }
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public ResponseEntity<Status> update(
+    public ResponseEntity<StatusDto> update(
             @PathVariable UUID id,
             @RequestBody Status status
     ) {
-        if (!repository.existsById(id)) {
+        if (!service.isExisted(id)) {
             return ResponseEntity.notFound().build();
         }
         status.setId(id);
-        return ResponseEntity.ok(repository.save(status));
+        return ResponseEntity.ok(service.updateStatus(status));
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public ResponseEntity<Void> delete(@PathVariable UUID id) {
-        if (!repository.existsById(id)) {
+        if (!service.isExisted(id)) {
             return ResponseEntity.notFound().build();
         }
-        repository.deleteById(id);
+        service.deleteStatus(id);
         return ResponseEntity.noContent().build();
     }
 }
