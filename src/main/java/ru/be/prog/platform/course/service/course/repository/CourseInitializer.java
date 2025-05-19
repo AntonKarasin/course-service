@@ -1,14 +1,12 @@
-package ru.be.prog.platform.course.service.repository;
+package ru.be.prog.platform.course.service.course.repository;
 
 import jakarta.annotation.PostConstruct;
-import jakarta.annotation.PreDestroy;
 import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
-import ru.be.prog.platform.course.service.model.entity.*;
-import ru.be.prog.platform.course.service.model.entity.Module;
+import ru.be.prog.platform.course.service.course.model.entity.*;
+import ru.be.prog.platform.course.service.course.model.entity.Module;
 
-import java.util.List;
 import java.util.UUID;
 
 

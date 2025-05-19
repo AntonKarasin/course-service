@@ -1,4 +1,4 @@
-package ru.be.prog.platform.course.service.status.module.entity;
+package ru.be.prog.platform.course.service.status.model.entity;
 
 import lombok.*;
 import org.springframework.data.annotation.Id;
@@ -33,15 +33,10 @@ public class Status {
     @Column(STATUS_MODULEID)
     private UUID moduleId;
 
-
-
-
     public static final String STATUS_TABLE = "statuses";
     public static final String STATUS_ID = "id";
     public static final String STATUS_DATE = "date";
     public static final String STATUS_TEXT = "text";
     public static final String STATUS_USERID = "user_id";
     public static final String STATUS_MODULEID = "module_id";
-
-
 }

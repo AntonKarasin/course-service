@@ -1,4 +1,4 @@
-package ru.be.prog.platform.course.service.model.dto;
+package ru.be.prog.platform.course.service.course.model.dto;
 
 public record Progress(
         int total,

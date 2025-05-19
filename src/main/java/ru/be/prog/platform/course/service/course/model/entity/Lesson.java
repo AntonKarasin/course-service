@@ -1,4 +1,4 @@
-package ru.be.prog.platform.course.service.model.entity;
+package ru.be.prog.platform.course.service.course.model.entity;
 
 import lombok.*;
 import org.springframework.data.annotation.Id;

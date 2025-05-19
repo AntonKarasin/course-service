@@ -1,9 +1,9 @@
-package ru.be.prog.platform.course.service.repository;
+package ru.be.prog.platform.course.service.course.repository;
 
 import org.springframework.data.jdbc.repository.query.Query;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
-import ru.be.prog.platform.course.service.model.entity.Subchapter;
+import ru.be.prog.platform.course.service.course.model.entity.Subchapter;
 
 import java.util.UUID;
 
