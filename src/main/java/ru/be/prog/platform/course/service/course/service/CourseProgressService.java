@@ -1,14 +1,14 @@
-package ru.be.prog.platform.course.service.service;
+package ru.be.prog.platform.course.service.course.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import ru.be.prog.platform.course.service.model.dto.Progress;
-import ru.be.prog.platform.course.service.model.entity.Lesson;
-import ru.be.prog.platform.course.service.model.entity.LessonProgress;
-import ru.be.prog.platform.course.service.model.entity.UserProgress;
-import ru.be.prog.platform.course.service.repository.CourseProgressRepository;
-import ru.be.prog.platform.course.service.repository.LessonRepository;
-import ru.be.prog.platform.course.service.repository.UserProgressRepository;
+import ru.be.prog.platform.course.service.course.model.dto.Progress;
+import ru.be.prog.platform.course.service.course.model.entity.Lesson;
+import ru.be.prog.platform.course.service.course.model.entity.LessonProgress;
+import ru.be.prog.platform.course.service.course.model.entity.UserProgress;
+import ru.be.prog.platform.course.service.course.repository.CourseProgressRepository;
+import ru.be.prog.platform.course.service.course.repository.LessonRepository;
+import ru.be.prog.platform.course.service.course.repository.UserProgressRepository;
 
 import java.util.Optional;
 import java.util.UUID;

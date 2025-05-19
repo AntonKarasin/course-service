@@ -1,11 +1,11 @@
-package ru.be.prog.platform.course.service.web;
+package ru.be.prog.platform.course.service.course.web;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 import ru.be.prog.platform.course.service.generated.api.CourseApi;
 import ru.be.prog.platform.course.service.generated.model.*;
-import ru.be.prog.platform.course.service.service.CourseService;
+import ru.be.prog.platform.course.service.course.service.CourseService;
 
 import java.util.UUID;
 

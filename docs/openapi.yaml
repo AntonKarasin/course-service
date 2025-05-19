@@ -47,6 +47,7 @@ paths:
   /status:
     get:
       summary: Get all status.
+      operationId: getAllStatuses
       tags:
         - status
       responses:
@@ -57,11 +58,12 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Status'
+                  $ref: '#/components/schemas/StatusDto'
         '500':
           description: Internal server error.
     post:
       summary: Create status
+      operationId: createStatus
       tags:
         - status
       requestBody:
@@ -69,14 +71,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/StatusCreate'
+              $ref: '#/components/schemas/StatusCreateDto'
       responses:
         '201':
           description: OK
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Status'
+                $ref: '#/components/schemas/StatusDto'
         '400':
           description: Invalid data
         '500':
@@ -86,6 +88,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/statusId'
       summary: Get status by status id.
+      operationId: getStatusById
       tags:
         - status
       responses:
@@ -94,7 +97,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Status'
+                $ref: '#/components/schemas/StatusDto'
         '404':
           description: Status not found
         '500':
@@ -103,6 +106,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/statusId'
       summary: Update status
+      operationId: updateStatus
       tags:
         - status
       requestBody:
@@ -110,14 +114,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/StatusUpdate'
+              $ref: '#/components/schemas/StatusUpdateDto'
       responses:
         '200':
           description: OK
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Status'
+                $ref: '#/components/schemas/StatusDto'
         '404':
           description: Status not found
         '500':
@@ -126,6 +130,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/statusId'
       summary: Delete status
+      operationId: deleteStatus
       tags:
         - status
       responses:
@@ -302,7 +307,7 @@ components:
           type: number
         total:
           type: number
-    Status:
+    StatusDto:
       type: object
       required:
         - id
@@ -331,7 +336,7 @@ components:
           format: uuid
           example: "550e8400-e29b-41d4-a716-446655440000"
 
-    StatusCreate:
+    StatusCreateDto:
       type: object
       required:
         - date
@@ -355,7 +360,7 @@ components:
           format: uuid
           example: "550e8400-e29b-41d4-a716-446655440000"
 
-    StatusUpdate:
+    StatusUpdateDto:
       type: object
       required:
         - date

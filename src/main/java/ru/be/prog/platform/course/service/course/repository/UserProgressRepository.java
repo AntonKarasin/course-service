@@ -1,8 +1,8 @@
-package ru.be.prog.platform.course.service.repository;
+package ru.be.prog.platform.course.service.course.repository;
 
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
-import ru.be.prog.platform.course.service.model.entity.UserProgress;
+import ru.be.prog.platform.course.service.course.model.entity.UserProgress;
 
 import java.util.Optional;
 import java.util.UUID;

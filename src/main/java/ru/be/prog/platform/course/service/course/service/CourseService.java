@@ -1,15 +1,15 @@
-package ru.be.prog.platform.course.service.service;
+package ru.be.prog.platform.course.service.course.service;
 
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import ru.be.prog.platform.course.service.course.model.entity.*;
+import ru.be.prog.platform.course.service.course.model.entity.Module;
 import ru.be.prog.platform.course.service.generated.model.*;
-import ru.be.prog.platform.course.service.model.dto.Progress;
-import ru.be.prog.platform.course.service.model.entity.*;
-import ru.be.prog.platform.course.service.model.entity.Module;
-import ru.be.prog.platform.course.service.repository.CourseInitializer;
-import ru.be.prog.platform.course.service.repository.ModuleRepository;
-import ru.be.prog.platform.course.service.repository.SubchapterRepository;
+import ru.be.prog.platform.course.service.course.model.dto.Progress;
+import ru.be.prog.platform.course.service.course.repository.CourseInitializer;
+import ru.be.prog.platform.course.service.course.repository.ModuleRepository;
+import ru.be.prog.platform.course.service.course.repository.SubchapterRepository;
 
 import java.math.BigDecimal;
 import java.util.UUID;
