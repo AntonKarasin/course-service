@@ -19,11 +19,12 @@ public class StatusRepositoryTest extends AbstractIntegrationTest {
 
     @Test
     void shouldSaveAll() {
-        Status s1 = new Status();
-        s1.setText("Test 1");
-        s1.setDate(LocalDateTime.now());
-        s1.setUserId(UUID.randomUUID());
-        s1.setModuleId(UUID.randomUUID());
+        Status s1 = Status.builder()
+                .date(LocalDateTime.now())
+                .text("Test 1")
+                .userId(UUID.randomUUID())
+                .moduleId(UUID.randomUUID())
+                .build();
 
         Status s2 = new Status();
         s2.setText("Test 2");
@@ -39,4 +40,6 @@ public class StatusRepositoryTest extends AbstractIntegrationTest {
         assertThat(savedStatuses).hasSize(2);
         assertThat(statusRepository.findAll()).hasSize(2);
     }
+
+
 }
