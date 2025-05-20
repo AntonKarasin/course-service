@@ -91,6 +91,12 @@ dependencies {
     testImplementation("io.mockk:mockk:1.13.9")
     testImplementation("com.ninja-squad:springmockk:4.0.2")
 
+    testImplementation("org.testcontainers:testcontainers:1.19.3")
+    testImplementation("org.testcontainers:junit-jupiter:1.19.3")
+    testImplementation("org.testcontainers:postgresql:1.19.3")
+    testImplementation("org.springframework.boot:spring-boot-testcontainers")
+    testImplementation("org.springframework.boot:spring-boot-test")
+    testImplementation("org.springframework.boot:spring-boot-starter-data-jpa")
 }
 
 springBoot {
@@ -235,6 +241,7 @@ val copyOpenApiYaml = tasks.register<Copy>("copyOpenApiYaml") {
     dependsOn(generateMergedSpec)
     from(layout.buildDirectory.dir("$oasGenOutputDir/openapi/openapi.yaml"))
     into(layout.buildDirectory.dir("resources/main/static"))
+
 }
 
 val bootJarTask: BootJar = tasks.bootJar.get()
