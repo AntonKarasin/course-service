@@ -82,21 +82,10 @@ dependencies {
     implementation("javax.annotation:javax.annotation-api:1.3.2")
 
     // Tests
-    testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
-    testImplementation("org.junit.jupiter:junit-jupiter-params")
-    testImplementation("org.mockito.kotlin:mockito-kotlin:5.4.0")
-
-    testImplementation("io.mockk:mockk:1.13.9")
-    testImplementation("com.ninja-squad:springmockk:4.0.2")
-
-    testImplementation("org.testcontainers:testcontainers:1.19.3")
     testImplementation("org.testcontainers:junit-jupiter:1.19.3")
     testImplementation("org.testcontainers:postgresql:1.19.3")
     testImplementation("org.springframework.boot:spring-boot-testcontainers")
-    testImplementation("org.springframework.boot:spring-boot-test")
-    testImplementation("org.springframework.boot:spring-boot-starter-data-jpa")
 }
 
 springBoot {
@@ -254,3 +243,8 @@ var jarTask = tasks.jar.get()
 jarTask.dependsOn(copyOpenApiHtml)
 
 tasks.test.get().dependsOn(copyOpenApiHtml)
+
+tasks.processResources {
+    dependsOn(copyOpenApiYaml)
+    dependsOn(copyOpenApiHtml)
+}

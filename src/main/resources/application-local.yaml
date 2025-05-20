@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/course_service
+    username: course_service
+    password: course_service
+
+  liquibase:
+    user: course_service
+    password: course_service
