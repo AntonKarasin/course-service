@@ -2,12 +2,15 @@ package ru.be.prog.platform.course.service.status.repository;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.relational.core.conversion.DbActionExecutionException;
 import ru.be.prog.platform.course.service.common.AbstractIntegrationTest;
 import ru.be.prog.platform.course.service.course.model.entity.Module;
 import ru.be.prog.platform.course.service.course.repository.ModuleRepository;
 import ru.be.prog.platform.course.service.status.model.entity.Status;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThatNoException;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -92,4 +95,28 @@ public class StatusRepositoryTest extends AbstractIntegrationTest {
         assertThat(moduleRepository.findById(module.getId())).isPresent();
     }
 
+    @Test
+    void shouldNotThrowWhenDeletingNonExistingId() {
+        UUID nonExistingId = UUID.randomUUID();
+        assertThatNoException()
+                .isThrownBy(() -> statusRepository.deleteById(nonExistingId));
+    }
+
+    @Test
+    void shouldThrowWhenUpdatingNonExistingEntity() {
+        UUID nonExistingId = UUID.randomUUID();
+        Module module = moduleRepository.save(new Module("Test Module"));
+
+        Status status = Status.builder()
+                .id(nonExistingId)
+                .date(LocalDateTime.now())
+                .text("Updated Text")
+                .userId(UUID.randomUUID())
+                .moduleId(module.getId())
+                .build();
+
+        assertThatThrownBy(() -> statusRepository.save(status))
+                .isInstanceOf(DbActionExecutionException.class)
+                .hasMessageContaining("Failed to execute DbAction.UpdateRoot");
+    }
 }
