@@ -51,5 +51,45 @@ public class StatusRepositoryTest extends AbstractIntegrationTest {
         assertThat(statusRepository.findAll()).hasSize(2);
     }
 
+    @Test
+    void shouldDeleteAll() {
+        Module module = moduleRepository.save(new Module("Test Module"));
+        Status s1 = statusRepository.save(
+                Status.builder()
+                        .date(LocalDateTime.now())
+                        .text("Test 1")
+                        .userId(UUID.randomUUID())
+                        .moduleId(module.getId())
+                        .build()
+        );
+        Status s2 = statusRepository.save(
+                Status.builder()
+                        .date(LocalDateTime.now())
+                        .text("Test 2")
+                        .userId(UUID.randomUUID())
+                        .moduleId(module.getId())
+                        .build()
+        );
+        assertThat(statusRepository.findAll()).hasSize(2);
+        statusRepository.deleteAll();
+        assertThat(statusRepository.findAll()).isEmpty();
+        assertThat(moduleRepository.findById(module.getId())).isPresent();
+    }
+
+    @Test
+    void shouldDeleteStatusById() {
+        Module module = moduleRepository.save(new Module("Test Module"));
+        Status status = statusRepository.save(
+                Status.builder()
+                        .date(LocalDateTime.now())
+                        .text("Test Delete")
+                        .userId(UUID.randomUUID())
+                        .moduleId(module.getId())
+                        .build()
+        );
+        statusRepository.deleteById(status.getId());
+        assertThat(statusRepository.findById(status.getId())).isEmpty();
+        assertThat(moduleRepository.findById(module.getId())).isPresent();
+    }
 
 }
