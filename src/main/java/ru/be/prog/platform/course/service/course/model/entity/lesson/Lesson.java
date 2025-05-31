@@ -1,9 +1,10 @@
-package ru.be.prog.platform.course.service.course.model.entity;
+package ru.be.prog.platform.course.service.course.model.entity.lesson;
 
 import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
+import ru.be.prog.platform.course.service.course.model.entity.lesson.content.LessonContent;
 
 import java.util.UUID;
 
@@ -30,12 +31,12 @@ public class Lesson {
     private String type;
 
     @Column(LESSON_CONTENT)
-    private String content;
+    private LessonContent content;
 
     @Column(LESSON_SUBCHAPTER_ID)
     private UUID subchapterId;
 
-    public Lesson(String title, Integer position, String type, String content, UUID subchapterId) {
+    public Lesson(String title, Integer position, String type, LessonContent content, UUID subchapterId) {
         this.title = title;
         this.position = position;
         this.type = type;

@@ -3,7 +3,7 @@ package ru.be.prog.platform.course.service.course.repository;
 import org.springframework.data.jdbc.repository.query.Query;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
-import ru.be.prog.platform.course.service.course.model.entity.Lesson;
+import ru.be.prog.platform.course.service.course.model.entity.lesson.Lesson;
 
 import java.util.UUID;
 

@@ -1,4 +1,4 @@
-package ru.be.prog.platform.course.service.course.model.entity;
+package ru.be.prog.platform.course.service.course.model.entity.lesson;
 
 import lombok.*;
 import org.springframework.data.annotation.Id;
@@ -9,8 +9,8 @@ import org.springframework.data.relational.core.mapping.Table;
 import java.util.List;
 import java.util.UUID;
 
-import static ru.be.prog.platform.course.service.course.model.entity.Subchapter.SUBCHAPTER_CHAPTER_ID;
-import static ru.be.prog.platform.course.service.course.model.entity.Subchapter.SUBCHAPTER_POSITION;
+import static ru.be.prog.platform.course.service.course.model.entity.lesson.Subchapter.SUBCHAPTER_CHAPTER_ID;
+import static ru.be.prog.platform.course.service.course.model.entity.lesson.Subchapter.SUBCHAPTER_POSITION;
 
 @Table(Chapter.CHAPTER_TABLE)
 @NoArgsConstructor

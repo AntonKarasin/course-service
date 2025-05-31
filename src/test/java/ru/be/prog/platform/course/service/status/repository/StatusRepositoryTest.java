@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.relational.core.conversion.DbActionExecutionException;
 import ru.be.prog.platform.course.service.common.AbstractIntegrationTest;
-import ru.be.prog.platform.course.service.course.model.entity.Module;
+import ru.be.prog.platform.course.service.course.model.entity.lesson.Module;
 import ru.be.prog.platform.course.service.course.repository.ModuleRepository;
 import ru.be.prog.platform.course.service.status.model.entity.Status;
 

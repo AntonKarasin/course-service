@@ -32,7 +32,7 @@ CREATE TABLE lessons (
     title VARCHAR(255),
     position INT NOT NULL DEFAULT 0,
     type VARCHAR(63),
-    content VARCHAR(1024),
+    content jsonb,
     subchapter_id UUID,
     FOREIGN KEY (subchapter_id) REFERENCES subchapters(id) ON DELETE CASCADE
 );

@@ -4,7 +4,7 @@ import org.springframework.data.jdbc.repository.query.Query;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 import ru.be.prog.platform.course.service.course.model.dto.Progress;
-import ru.be.prog.platform.course.service.course.model.entity.LessonProgress;
+import ru.be.prog.platform.course.service.course.model.entity.progress.LessonProgress;
 
 import java.util.Optional;
 import java.util.UUID;

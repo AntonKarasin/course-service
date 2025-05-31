@@ -4,8 +4,11 @@ import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
-import ru.be.prog.platform.course.service.course.model.entity.*;
-import ru.be.prog.platform.course.service.course.model.entity.Module;
+import ru.be.prog.platform.course.service.course.model.entity.lesson.Chapter;
+import ru.be.prog.platform.course.service.course.model.entity.lesson.Lesson;
+import ru.be.prog.platform.course.service.course.model.entity.lesson.Module;
+import ru.be.prog.platform.course.service.course.model.entity.lesson.Subchapter;
+import ru.be.prog.platform.course.service.course.model.entity.progress.LessonProgress;
 
 import java.util.UUID;
 
