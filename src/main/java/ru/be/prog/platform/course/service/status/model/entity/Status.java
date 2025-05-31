@@ -15,6 +15,7 @@ import java.util.UUID;
 @Setter
 @ToString
 @EqualsAndHashCode
+@Builder
 public class Status {
 
     @Id

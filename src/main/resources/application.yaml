@@ -1,14 +1,9 @@
 spring:
   datasource:
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://localhost:5432/course_service
-    username: course_service
-    password: course_service
   liquibase:
     enabled: true
     change-log: classpath:db/changelog/db.changelog-master.xml
-    user: course_service
-    password: course_service
 
 server:
   port: 9098
