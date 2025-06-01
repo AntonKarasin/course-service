@@ -278,9 +278,38 @@ components:
             - code
             - mentor_review
         content:
-          type: string
+          type: object
+#          todo discriminator:
+          oneOf:
+            - $ref: '#/components/schemas/SurveyLessonContentDto'
         completedAt:
           type: string
+
+    SurveyLessonContentDto:
+      type: object
+      properties:
+        questions:
+          type: array
+          items:
+            $ref: '#/components/schemas/QuestionDto'
+
+    QuestionDto:
+      type: object
+      required:
+        - title
+        - position
+        - type
+        - options
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        options:
+          type: object
+          oneOf:
+            - $ref: '#/components/schemas/QuestionDto'
+
 
     ModuleProgressDto:
       type: object
