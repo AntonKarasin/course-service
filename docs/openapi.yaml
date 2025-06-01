@@ -152,7 +152,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnswerContent'
+              $ref: '#/components/schemas/AnswerContentDto'
       responses:
         '404':
           description: Answer not found
@@ -313,15 +313,16 @@ components:
         questions:
           type: array
           items:
-            $ref: '#/components/schemas/QuestionBaseDto'
+            $ref: '#/components/schemas/QuestionDto'
 
-    QuestionBaseDto:
+    QuestionDto:
       type: object
       required:
         - id
         - title
         - questionType
         - questionContent
+
       properties:
         id:
           type: integer
@@ -341,10 +342,10 @@ components:
               single-answer: '#/components/schemas/SingleAnswerContentDto'
               multi-answer: '#/components/schemas/MultiAnswerContentDto'
               text-answer: '#/components/schemas/TextAnswerContentDto'
-          oneOf:
-            - $ref: '#/components/schemas/SingleAnswerContentDto'
-            - $ref: '#/components/schemas/MultiAnswerContentDto'
-            - $ref: '#/components/schemas/TextAnswerContentDto'
+            oneOf:
+              - $ref: '#/components/schemas/SingleAnswerContentDto'
+              - $ref: '#/components/schemas/MultiAnswerContentDto'
+              - $ref: '#/components/schemas/TextAnswerContentDto'
 
     SingleAnswerContentDto:
       required:
@@ -369,7 +370,7 @@ components:
         hint:
           type: string
 
-    AnswerContent:
+    AnswerContentDto:
       type: object
       required:
         - id
@@ -389,18 +390,24 @@ components:
           discriminator:
             propertyName: questionType
             mapping:
-              single-answer: integer
-              multi-answer: '#/components/schemas/ArrayOfInteger'
-              text-answer: string
+              single-answer: '#/components/schemas/SingleSelectAnswerDto'
+              multi-answer: '#/components/schemas/MultiSelectAnswerDto'
+              text-answer: '#/components/schemas/TextAnswerDto'
             oneOf:
-              - type: integer
-              - $ref: '#/components/schemas/ArrayOfInteger'
-              - type: string
+              - $ref: '#/components/schemas/SingleSelectAnswerDto'
+              - $ref: '#/components/schemas/MultiSelectAnswerDto'
+              - $ref: '#/components/schemas/TextAnswerDto'
 
-    ArrayOfInteger:
+    SingleSelectAnswerDto:
+      type: integer
+
+    MultiSelectAnswerDto:
       type: array
       items:
         type: integer
+
+    TextAnswerDto:
+      type: string
 
     ModuleProgressDto:
       type: object
@@ -424,9 +431,9 @@ components:
         - total
       properties:
         completed:
-          type: number
+          type: integer
         total:
-          type: number
+          type: integer
     StatusDto:
       type: object
       required:
