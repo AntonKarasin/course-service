@@ -320,21 +320,70 @@ components:
       required:
         - id
         - title
-        - questionType
         - questionContent
-
       properties:
         id:
           type: integer
         title:
           type: string
+        questionContent:
+          type: object
+          discriminator:
+            propertyName: questionType
+            mapping:
+              single-answer: '#/components/schemas/SingleAnswerQuestionDto'
+              multi-answer: '#/components/schemas/MultiAnswerQuestionDto'
+              text-answer: '#/components/schemas/TextAnswerQuestionDto'
+            oneOf:
+              - $ref: '#/components/schemas/SingleAnswerQuestionDto'
+              - $ref: '#/components/schemas/MultiAnswerQuestionDto'
+              - $ref: '#/components/schemas/TextAnswerQuestionDto'
+
+    SingleAnswerQuestionDto:
+      required:
+        - questionType
+        - options
+      properties:
         questionType:
           type: string
-          enum:
-            - single-answer
-            - multi-answer
-            - text-answer
-        questionContent:
+          enum: [single-answer]
+        options:
+          type: array
+          items:
+            type: string
+
+    MultiAnswerQuestionDto:
+      required:
+        - questionType
+        - options
+      properties:
+        questionType:
+          type: string
+          enum: [multi-answer]
+        options:
+          type: array
+          items:
+            type: string
+
+    TextAnswerQuestionDto:
+      required:
+        - questionType
+      properties:
+        questionType:
+          type: string
+          enum: [text-answer]
+        hint:
+          type: string
+
+    AnswerContentDto:
+      type: object
+      required:
+        - id
+        - answerContent
+      properties:
+        id:
+          type: integer
+        answerContent:
           type: object
           discriminator:
             propertyName: questionType
@@ -349,65 +398,38 @@ components:
 
     SingleAnswerContentDto:
       required:
-        - options
+        - questionType
+        - answer
       properties:
-        options:
-          type: array
-          items:
-            type: string
+        questionType:
+          type: string
+          enum: [single-answer]
+        answer:
+          type: integer
 
     MultiAnswerContentDto:
       required:
-        - options
-      properties:
-        options:
-          type: array
-          items:
-            type: string
-
-    TextAnswerContentDto:
-      properties:
-        hint:
-          type: string
-
-    AnswerContentDto:
-      type: object
-      required:
-        - id
         - questionType
-        - answerContent
+        - answer
       properties:
-        id:
-          type: integer
         questionType:
           type: string
-          enum:
-            - single-answer
-            - multi-answer
-            - text-answer
-        answerContent:
-          type: object
-          discriminator:
-            propertyName: questionType
-            mapping:
-              single-answer: '#/components/schemas/SingleSelectAnswerDto'
-              multi-answer: '#/components/schemas/MultiSelectAnswerDto'
-              text-answer: '#/components/schemas/TextAnswerDto'
-            oneOf:
-              - $ref: '#/components/schemas/SingleSelectAnswerDto'
-              - $ref: '#/components/schemas/MultiSelectAnswerDto'
-              - $ref: '#/components/schemas/TextAnswerDto'
+          enum: [multi-answer]
+        answer:
+          type: array
+          items:
+            type: integer
 
-    SingleSelectAnswerDto:
-      type: integer
-
-    MultiSelectAnswerDto:
-      type: array
-      items:
-        type: integer
-
-    TextAnswerDto:
-      type: string
+    TextAnswerContentDto:
+      required:
+        - questionType
+        - answer
+      properties:
+        questionType:
+          type: string
+          enum: [text-answer]
+        answer:
+          type: string
 
     ModuleProgressDto:
       type: object
