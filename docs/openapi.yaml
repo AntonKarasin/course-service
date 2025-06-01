@@ -141,6 +141,25 @@ paths:
         '500':
           description: Internal server error
 
+  /course/subchapter/survey/answer:
+    post:
+      summary: Post answer to a question from survey
+      operationId: surveyAnswer
+      tags:
+        - question
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnswerContent'
+      responses:
+        '404':
+          description: Answer not found
+        '500':
+          description: Internal server error.
+
+
 components:
   parameters:
     userId:
@@ -278,9 +297,110 @@ components:
             - code
             - mentor_review
         content:
-          type: string
+          type: object
+          discriminator:
+            propertyName: type
+            mapping:
+              test: '#/components/schemas/SurveyLessonContentDto'
+          oneOf:
+            - $ref: '#/components/schemas/SurveyLessonContentDto'
         completedAt:
           type: string
+
+    SurveyLessonContentDto:
+      type: object
+      properties:
+        questions:
+          type: array
+          items:
+            $ref: '#/components/schemas/QuestionBaseDto'
+
+    QuestionBaseDto:
+      type: object
+      required:
+        - id
+        - title
+        - questionType
+        - questionContent
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        questionType:
+          type: string
+          enum:
+            - single-answer
+            - multi-answer
+            - text-answer
+        questionContent:
+          type: object
+          discriminator:
+            propertyName: questionType
+            mapping:
+              single-answer: '#/components/schemas/SingleAnswerContentDto'
+              multi-answer: '#/components/schemas/MultiAnswerContentDto'
+              text-answer: '#/components/schemas/TextAnswerContentDto'
+          oneOf:
+            - $ref: '#/components/schemas/SingleAnswerContentDto'
+            - $ref: '#/components/schemas/MultiAnswerContentDto'
+            - $ref: '#/components/schemas/TextAnswerContentDto'
+
+    SingleAnswerContentDto:
+      required:
+        - options
+      properties:
+        options:
+          type: array
+          items:
+            type: string
+
+    MultiAnswerContentDto:
+      required:
+        - options
+      properties:
+        options:
+          type: array
+          items:
+            type: string
+
+    TextAnswerContentDto:
+      properties:
+        hint:
+          type: string
+
+    AnswerContent:
+      type: object
+      required:
+        - id
+        - questionType
+        - answerContent
+      properties:
+        id:
+          type: integer
+        questionType:
+          type: string
+          enum:
+            - single-answer
+            - multi-answer
+            - text-answer
+        answerContent:
+          type: object
+          discriminator:
+            propertyName: questionType
+            mapping:
+              single-answer: integer
+              multi-answer: '#/components/schemas/ArrayOfInteger'
+              text-answer: string
+            oneOf:
+              - type: integer
+              - $ref: '#/components/schemas/ArrayOfInteger'
+              - type: string
+
+    ArrayOfInteger:
+      type: array
+      items:
+        type: integer
 
     ModuleProgressDto:
       type: object
