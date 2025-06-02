@@ -7,6 +7,8 @@ import ru.be.prog.platform.course.service.course.model.entity.lesson.Chapter;
 import ru.be.prog.platform.course.service.course.model.entity.lesson.Lesson;
 import ru.be.prog.platform.course.service.course.model.entity.lesson.Module;
 import ru.be.prog.platform.course.service.course.model.entity.lesson.Subchapter;
+import ru.be.prog.platform.course.service.course.model.entity.lesson.content.LessonContent;
+import ru.be.prog.platform.course.service.course.model.entity.lesson.content.survey.SurveyLessonContent;
 import ru.be.prog.platform.course.service.course.model.entity.progress.UserProgress;
 import ru.be.prog.platform.course.service.generated.model.*;
 import ru.be.prog.platform.course.service.course.model.dto.Progress;
@@ -14,7 +16,6 @@ import ru.be.prog.platform.course.service.course.repository.CourseInitializer;
 import ru.be.prog.platform.course.service.course.repository.ModuleRepository;
 import ru.be.prog.platform.course.service.course.repository.SubchapterRepository;
 
-import java.math.BigDecimal;
 import java.util.UUID;
 
 @Service
@@ -69,8 +70,8 @@ public class CourseService {
 
     private ProgressDto progressToDto(Progress progress) {
         return new ProgressDto(
-                BigDecimal.valueOf(progress.completed()),
-                BigDecimal.valueOf(progress.total())
+                progress.completed(),
+                progress.total()
         );
     }
 
@@ -114,11 +115,22 @@ public class CourseService {
                 lesson.getId(),
                 lesson.getTitle(),
                 LessonDto.TypeEnum.fromValue(lesson.getType()),
-                lesson.getContent()
+                lessonContentToDto(lesson.getContent())
         );
 
         lessonDto.setCompletedAt(lessonProgress);
 
         return lessonDto;
+    }
+
+    private LessonContentDto lessonContentToDto(LessonContent content) {
+        return switch (content) {
+            case SurveyLessonContent survey -> surveyLessonContentToDto(survey);
+            default -> throw new IllegalArgumentException("Not supported Lesson type: " + content.getClass());
+        };
+    }
+
+    private SurveyLessonContentDto surveyLessonContentToDto(SurveyLessonContent survey) {
+        return new SurveyLessonContentDto();
     }
 }

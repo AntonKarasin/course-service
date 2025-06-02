@@ -297,47 +297,93 @@ components:
             - code
             - mentor_review
         content:
-          type: object
-          discriminator:
-            propertyName: type
-            mapping:
-              test: '#/components/schemas/SurveyLessonContentDto'
-          oneOf:
-            - $ref: '#/components/schemas/SurveyLessonContentDto'
+          $ref: '#/components/schemas/LessonContentDto'
         completedAt:
           type: string
 
-    SurveyLessonContentDto:
+    LessonContentDto:
       type: object
+      required: [ type ]
+      discriminator:
+        propertyName: type
+        mapping:
+          survey: '#/components/schemas/SurveyLessonContentDto'
       properties:
-        questions:
-          type: array
-          items:
-            $ref: '#/components/schemas/QuestionDto'
+        type:
+          type: string
+          enum: [ survey ]
+
+    SurveyLessonContentDto:
+      allOf:
+        - $ref: '#/components/schemas/LessonContentDto'
+        - type: object
+          required: [ type, questions ]
+          properties:
+            type:
+              type: string
+              enum: [ survey ]
+            questions:
+              type: array
+              items:
+                $ref: '#/components/schemas/QuestionDto'
 
     QuestionDto:
       type: object
-      required:
-        - id
-        - title
-        - questionContent
+      required: [ id, title, type ]
+      discriminator:
+        propertyName: type
+        mapping:
+          single_choice: '#/components/schemas/SingleChoiceQuestion'
+          multi_choice: '#/components/schemas/MultiChoiceQuestion'
+          text_input: '#/components/schemas/TextInputQuestion'
       properties:
         id:
           type: integer
         title:
           type: string
-        questionContent:
-          type: object
-          discriminator:
-            propertyName: questionType
-            mapping:
-              single-answer: '#/components/schemas/SingleAnswerQuestionDto'
-              multi-answer: '#/components/schemas/MultiAnswerQuestionDto'
-              text-answer: '#/components/schemas/TextAnswerQuestionDto'
-            oneOf:
-              - $ref: '#/components/schemas/SingleAnswerQuestionDto'
-              - $ref: '#/components/schemas/MultiAnswerQuestionDto'
-              - $ref: '#/components/schemas/TextAnswerQuestionDto'
+        type:
+          type: string
+          enum: [ single_choice, multi_choice, text_input ]
+
+    SingleChoiceQuestion:
+      allOf:
+        - $ref: '#/components/schemas/QuestionDto'
+        - type: object
+          required: [ options ]
+          properties:
+            options:
+              type: array
+              items:
+                $ref: '#/components/schemas/OptionDto'
+
+    MultiChoiceQuestion:
+      allOf:
+        - $ref: '#/components/schemas/QuestionDto'
+        - type: object
+          required: [ options ]
+          properties:
+            options:
+              type: array
+              items:
+                $ref: '#/components/schemas/OptionDto'
+
+    TextInputQuestion:
+      allOf:
+        - $ref: '#/components/schemas/QuestionDto'
+        - type: object
+          properties:
+            multiline:
+              type: boolean
+              default: false
+
+    OptionDto:
+      type: object
+      required: [ id, text ]
+      properties:
+        id:
+          type: string
+        text:
+          type: string
 
     SingleAnswerQuestionDto:
       required:
@@ -391,10 +437,10 @@ components:
               single-answer: '#/components/schemas/SingleAnswerContentDto'
               multi-answer: '#/components/schemas/MultiAnswerContentDto'
               text-answer: '#/components/schemas/TextAnswerContentDto'
-            oneOf:
-              - $ref: '#/components/schemas/SingleAnswerContentDto'
-              - $ref: '#/components/schemas/MultiAnswerContentDto'
-              - $ref: '#/components/schemas/TextAnswerContentDto'
+#            oneOf:
+#              - $ref: '#/components/schemas/SingleAnswerContentDto'
+#              - $ref: '#/components/schemas/MultiAnswerContentDto'
+#              - $ref: '#/components/schemas/TextAnswerContentDto'
 
     SingleAnswerContentDto:
       required:
