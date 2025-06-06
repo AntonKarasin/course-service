@@ -330,19 +330,18 @@ components:
       discriminator:
         propertyName: type
         mapping:
-          single_choice: '#/components/schemas/SingleChoiceQuestion'
-          multi_choice: '#/components/schemas/MultiChoiceQuestion'
-          text_input: '#/components/schemas/TextInputQuestion'
+          single-question: '#/components/schemas/SingleQuestionDto'
+          multi_question: '#/components/schemas/MultiQuestionDto'
+          text_question: '#/components/schemas/TextQuestionDto'
       properties:
         id:
           type: integer
         title:
           type: string
         type:
-          type: string
-          enum: [ single_choice, multi_choice, text_input ]
+          $ref: '#/components/schemas/QuestionType'
 
-    SingleChoiceQuestion:
+    SingleQuestionDto:
       allOf:
         - $ref: '#/components/schemas/QuestionDto'
         - type: object
@@ -353,7 +352,7 @@ components:
               items:
                 $ref: '#/components/schemas/OptionDto'
 
-    MultiChoiceQuestion:
+    MultiQuestionDto:
       allOf:
         - $ref: '#/components/schemas/QuestionDto'
         - type: object
@@ -364,7 +363,7 @@ components:
               items:
                 $ref: '#/components/schemas/OptionDto'
 
-    TextInputQuestion:
+    TextQuestionDto:
       allOf:
         - $ref: '#/components/schemas/QuestionDto'
         - type: object
@@ -387,51 +386,56 @@ components:
 
     QuestionType:
       type: string
-      enum: [ SingleAnswerContentDto, MultiAnswerContentDto, TextAnswerContentDto ]
+      enum: [ single-question, multi-question, text-question ]
 
     QuestionAnswerDto:
       type: object
-      oneOf:
-        - $ref: '#/components/schemas/SingleAnswerContentDto'
-        - $ref: '#/components/schemas/MultiAnswerContentDto'
-        - $ref: '#/components/schemas/TextAnswerContentDto'
       discriminator:
         propertyName: type
+        mapping:
+          single-question: '#/components/schemas/SingleQuestionAnswerDto'
+          multi_question: '#/components/schemas/MultiQuestionContentDto'
+          text_question: '#/components/schemas/TextQuestionAnswerDto'
       required:
         - id
-        - answerContent
+        - type
       properties:
         id:
           type: integer
         type:
           $ref: '#/components/schemas/QuestionType'
-          readOnly: true
 
-    SingleAnswerContentDto:
-      type: object
-      required:
-        - answer
-      properties:
-        answer:
-          type: integer
+    SingleQuestionAnswerDto:
+      allOf:
+        - $ref: '#/components/schemas/QuestionAnswerDto'
+        - type: object
+          required:
+            - answer
+          properties:
+            answer:
+              type: integer
 
-    MultiAnswerContentDto:
-      type: object
-      required:
-        - answer
-      properties:
-        answer:
-          type: array
-          items:
-            type: integer
+    MultiQuestionContentDto:
+      allOf:
+        - $ref: '#/components/schemas/QuestionAnswerDto'
+        - type: object
+          required:
+            - answer
+          properties:
+            answer:
+              type: array
+              items:
+                type: integer
 
-    TextAnswerContentDto:
-      type: object
-      required:
-        - answer
-      properties:
-        answer:
-          type: string
+    TextQuestionAnswerDto:
+      allOf:
+        - $ref: '#/components/schemas/QuestionAnswerDto'
+        - type: object
+          required:
+            - answer
+          properties:
+            answer:
+              type: string
 
     ModuleProgressDto:
       type: object
