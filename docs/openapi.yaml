@@ -152,7 +152,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnswerContentDto'
+              $ref: '#/components/schemas/QuestionAnswerDto'
       responses:
         '404':
           description: Answer not found
@@ -319,9 +319,6 @@ components:
         - type: object
           required: [ type, questions ]
           properties:
-            type:
-              type: string
-              enum: [ survey ]
             questions:
               type: array
               items:
@@ -371,7 +368,10 @@ components:
       allOf:
         - $ref: '#/components/schemas/QuestionDto'
         - type: object
+          required: [ multiline ]
           properties:
+            placeholder:
+              type: string
             multiline:
               type: boolean
               default: false
@@ -385,95 +385,51 @@ components:
         text:
           type: string
 
-    SingleAnswerQuestionDto:
-      required:
-        - questionType
-        - options
-      properties:
-        questionType:
-          type: string
-          enum: [single-answer]
-        options:
-          type: array
-          items:
-            type: string
+    QuestionType:
+      type: string
+      enum: [ SingleAnswerContentDto, MultiAnswerContentDto, TextAnswerContentDto ]
 
-    MultiAnswerQuestionDto:
-      required:
-        - questionType
-        - options
-      properties:
-        questionType:
-          type: string
-          enum: [multi-answer]
-        options:
-          type: array
-          items:
-            type: string
-
-    TextAnswerQuestionDto:
-      required:
-        - questionType
-      properties:
-        questionType:
-          type: string
-          enum: [text-answer]
-        hint:
-          type: string
-
-    AnswerContentDto:
+    QuestionAnswerDto:
       type: object
+      oneOf:
+        - $ref: '#/components/schemas/SingleAnswerContentDto'
+        - $ref: '#/components/schemas/MultiAnswerContentDto'
+        - $ref: '#/components/schemas/TextAnswerContentDto'
+      discriminator:
+        propertyName: type
       required:
         - id
         - answerContent
       properties:
         id:
           type: integer
-        answerContent:
-          type: object
-          discriminator:
-            propertyName: questionType
-            mapping:
-              single-answer: '#/components/schemas/SingleAnswerContentDto'
-              multi-answer: '#/components/schemas/MultiAnswerContentDto'
-              text-answer: '#/components/schemas/TextAnswerContentDto'
-#            oneOf:
-#              - $ref: '#/components/schemas/SingleAnswerContentDto'
-#              - $ref: '#/components/schemas/MultiAnswerContentDto'
-#              - $ref: '#/components/schemas/TextAnswerContentDto'
+        type:
+          $ref: '#/components/schemas/QuestionType'
+          readOnly: true
 
     SingleAnswerContentDto:
+      type: object
       required:
-        - questionType
         - answer
       properties:
-        questionType:
-          type: string
-          enum: [single-answer]
         answer:
           type: integer
 
     MultiAnswerContentDto:
+      type: object
       required:
-        - questionType
         - answer
       properties:
-        questionType:
-          type: string
-          enum: [multi-answer]
         answer:
           type: array
           items:
             type: integer
 
     TextAnswerContentDto:
+      type: object
       required:
-        - questionType
         - answer
       properties:
-        questionType:
-          type: string
-          enum: [text-answer]
         answer:
           type: string
 
