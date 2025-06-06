@@ -157,7 +157,7 @@ val generateServer = tasks.register("generateServer", GenerateTask::class) {
             "enumPropertyNaming" to "UPPERCASE",
             "sortParamsByRequiredFlag" to "true",
             "documentationProvider" to "none",
-            "additionalModelTypeAnnotations" to "@com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)",
+//            "additionalModelTypeAnnotations" to "@com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)",
         )
     )
 
