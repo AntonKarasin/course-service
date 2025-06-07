@@ -152,7 +152,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnswerContentDto'
+              $ref: '#/components/schemas/QuestionAnswerDto'
       responses:
         '404':
           description: Answer not found
@@ -297,139 +297,145 @@ components:
             - code
             - mentor_review
         content:
-          type: object
-          discriminator:
-            propertyName: type
-            mapping:
-              test: '#/components/schemas/SurveyLessonContentDto'
-          oneOf:
-            - $ref: '#/components/schemas/SurveyLessonContentDto'
+          $ref: '#/components/schemas/LessonContentDto'
         completedAt:
           type: string
 
-    SurveyLessonContentDto:
+    LessonContentDto:
       type: object
+      required: [ type ]
+      discriminator:
+        propertyName: type
+        mapping:
+          survey: '#/components/schemas/SurveyLessonContentDto'
       properties:
-        questions:
-          type: array
-          items:
-            $ref: '#/components/schemas/QuestionDto'
+        type:
+          type: string
+          enum: [ survey ]
+
+    SurveyLessonContentDto:
+      allOf:
+        - $ref: '#/components/schemas/LessonContentDto'
+        - type: object
+          required: [ type, questions ]
+          properties:
+            questions:
+              type: array
+              items:
+                $ref: '#/components/schemas/QuestionDto'
 
     QuestionDto:
       type: object
-      required:
-        - id
-        - title
-        - questionContent
+      required: [ id, title, type ]
+      discriminator:
+        propertyName: type
+        mapping:
+          single-question: '#/components/schemas/SingleQuestionDto'
+          multi_question: '#/components/schemas/MultiQuestionDto'
+          text_question: '#/components/schemas/TextQuestionDto'
       properties:
         id:
           type: integer
         title:
           type: string
-        questionContent:
-          type: object
-          discriminator:
-            propertyName: questionType
-            mapping:
-              single-answer: '#/components/schemas/SingleAnswerQuestionDto'
-              multi-answer: '#/components/schemas/MultiAnswerQuestionDto'
-              text-answer: '#/components/schemas/TextAnswerQuestionDto'
-            oneOf:
-              - $ref: '#/components/schemas/SingleAnswerQuestionDto'
-              - $ref: '#/components/schemas/MultiAnswerQuestionDto'
-              - $ref: '#/components/schemas/TextAnswerQuestionDto'
+        type:
+          $ref: '#/components/schemas/QuestionType'
 
-    SingleAnswerQuestionDto:
-      required:
-        - questionType
-        - options
-      properties:
-        questionType:
-          type: string
-          enum: [single-answer]
-        options:
-          type: array
-          items:
-            type: string
+    SingleQuestionDto:
+      allOf:
+        - $ref: '#/components/schemas/QuestionDto'
+        - type: object
+          required: [ options ]
+          properties:
+            options:
+              type: array
+              items:
+                $ref: '#/components/schemas/OptionDto'
 
-    MultiAnswerQuestionDto:
-      required:
-        - questionType
-        - options
-      properties:
-        questionType:
-          type: string
-          enum: [multi-answer]
-        options:
-          type: array
-          items:
-            type: string
+    MultiQuestionDto:
+      allOf:
+        - $ref: '#/components/schemas/QuestionDto'
+        - type: object
+          required: [ options ]
+          properties:
+            options:
+              type: array
+              items:
+                $ref: '#/components/schemas/OptionDto'
 
-    TextAnswerQuestionDto:
-      required:
-        - questionType
-      properties:
-        questionType:
-          type: string
-          enum: [text-answer]
-        hint:
-          type: string
+    TextQuestionDto:
+      allOf:
+        - $ref: '#/components/schemas/QuestionDto'
+        - type: object
+          required: [ multiline ]
+          properties:
+            placeholder:
+              type: string
+            multiline:
+              type: boolean
+              default: false
 
-    AnswerContentDto:
+    OptionDto:
       type: object
+      required: [ id, text ]
+      properties:
+        id:
+          type: string
+        text:
+          type: string
+
+    QuestionType:
+      type: string
+      enum: [ single-question, multi-question, text-question ]
+
+    QuestionAnswerDto:
+      type: object
+      discriminator:
+        propertyName: type
+        mapping:
+          single-question: '#/components/schemas/SingleQuestionAnswerDto'
+          multi_question: '#/components/schemas/MultiQuestionContentDto'
+          text_question: '#/components/schemas/TextQuestionAnswerDto'
       required:
         - id
-        - answerContent
+        - type
       properties:
         id:
           type: integer
-        answerContent:
-          type: object
-          discriminator:
-            propertyName: questionType
-            mapping:
-              single-answer: '#/components/schemas/SingleAnswerContentDto'
-              multi-answer: '#/components/schemas/MultiAnswerContentDto'
-              text-answer: '#/components/schemas/TextAnswerContentDto'
-            oneOf:
-              - $ref: '#/components/schemas/SingleAnswerContentDto'
-              - $ref: '#/components/schemas/MultiAnswerContentDto'
-              - $ref: '#/components/schemas/TextAnswerContentDto'
+        type:
+          $ref: '#/components/schemas/QuestionType'
 
-    SingleAnswerContentDto:
-      required:
-        - questionType
-        - answer
-      properties:
-        questionType:
-          type: string
-          enum: [single-answer]
-        answer:
-          type: integer
+    SingleQuestionAnswerDto:
+      allOf:
+        - $ref: '#/components/schemas/QuestionAnswerDto'
+        - type: object
+          required:
+            - answer
+          properties:
+            answer:
+              type: integer
 
-    MultiAnswerContentDto:
-      required:
-        - questionType
-        - answer
-      properties:
-        questionType:
-          type: string
-          enum: [multi-answer]
-        answer:
-          type: array
-          items:
-            type: integer
+    MultiQuestionContentDto:
+      allOf:
+        - $ref: '#/components/schemas/QuestionAnswerDto'
+        - type: object
+          required:
+            - answer
+          properties:
+            answer:
+              type: array
+              items:
+                type: integer
 
-    TextAnswerContentDto:
-      required:
-        - questionType
-        - answer
-      properties:
-        questionType:
-          type: string
-          enum: [text-answer]
-        answer:
-          type: string
+    TextQuestionAnswerDto:
+      allOf:
+        - $ref: '#/components/schemas/QuestionAnswerDto'
+        - type: object
+          required:
+            - answer
+          properties:
+            answer:
+              type: string
 
     ModuleProgressDto:
       type: object
