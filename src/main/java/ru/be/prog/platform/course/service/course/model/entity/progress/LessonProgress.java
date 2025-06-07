@@ -33,6 +33,8 @@ public class LessonProgress {
     @Column(LESSON_PROGRESS_COMPLETED_AT)
     private LocalDateTime completedAt;
 
+    private LessonProgressDetails details;
+
     public LessonProgress(String userId, UUID moduleId, UUID lessonId) {
         this.userId = userId;
         this.moduleId = moduleId;

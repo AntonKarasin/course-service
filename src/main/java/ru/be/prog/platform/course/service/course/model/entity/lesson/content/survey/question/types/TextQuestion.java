@@ -2,7 +2,7 @@ package ru.be.prog.platform.course.service.course.model.entity.lesson.content.su
 import lombok.*;
 import ru.be.prog.platform.course.service.course.model.entity.lesson.content.survey.Question;
 
-@AllArgsConstructor
+@RequiredArgsConstructor
 @Getter
 @Setter
 @ToString

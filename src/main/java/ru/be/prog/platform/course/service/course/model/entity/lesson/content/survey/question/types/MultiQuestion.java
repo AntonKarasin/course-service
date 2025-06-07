@@ -5,7 +5,7 @@ import ru.be.prog.platform.course.service.course.model.entity.lesson.content.sur
 
 import java.util.List;
 
-@AllArgsConstructor
+@RequiredArgsConstructor
 @Getter
 @Setter
 @ToString
