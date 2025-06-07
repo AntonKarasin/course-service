@@ -12,13 +12,18 @@ import java.util.UUID;
 @Repository
 public interface CourseProgressRepository extends CrudRepository<LessonProgress, UUID> {
 
+//    @Query("""
+//            SELECT
+//                lp.id,
+//                lp.user_id,
+//                lp.module_id,
+//                lp.lesson_id,
+//                lp.completed_at
+//            FROM lesson_progress lp
+//            WHERE lp.lesson_id = :lessonId AND lp.user_id = :userId
+//            """)
     @Query("""
-            SELECT
-                lp.id,
-                lp.user_id,
-                lp.module_id,
-                lp.lesson_id,
-                lp.completed_at
+            SELECT *
             FROM lesson_progress lp
             WHERE lp.lesson_id = :lessonId AND lp.user_id = :userId
             """)
