@@ -69,8 +69,8 @@ public class CourseService {
 
     private ProgressDto progressToDto(Progress progress) {
         return new ProgressDto(
-                BigDecimal.valueOf(progress.completed()),
-                BigDecimal.valueOf(progress.total())
+                progress.completed(),
+                progress.total()
         );
     }
 
