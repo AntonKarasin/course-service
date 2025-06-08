@@ -4,13 +4,22 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import ru.be.prog.platform.course.service.course.model.dto.Progress;
 import ru.be.prog.platform.course.service.course.model.entity.lesson.Lesson;
+import ru.be.prog.platform.course.service.course.model.entity.lesson.content.LessonContent;
+import ru.be.prog.platform.course.service.course.model.entity.lesson.content.survey.SurveyLessonContent;
 import ru.be.prog.platform.course.service.course.model.entity.progress.LessonProgress;
+import ru.be.prog.platform.course.service.course.model.entity.progress.LessonProgressDetails;
 import ru.be.prog.platform.course.service.course.model.entity.progress.UserProgress;
+import ru.be.prog.platform.course.service.course.model.entity.progress.survey.QuestionDetails;
+import ru.be.prog.platform.course.service.course.model.entity.progress.survey.SurveyProgressDetails;
 import ru.be.prog.platform.course.service.course.repository.CourseProgressRepository;
 import ru.be.prog.platform.course.service.course.repository.LessonRepository;
 import ru.be.prog.platform.course.service.course.repository.UserProgressRepository;
 
+import javax.xml.bind.TypeConstraintException;
+import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 @Service
@@ -49,5 +58,34 @@ public class CourseProgressService {
     public Progress getModuleProgress(String userId, UUID moduleId) {
 //        todo: cache
         return courseProgressRepository.findModuleProgress(userId, moduleId);
+    }
+
+    public void postQuestionAnswer(String userId, UUID lessonId, QuestionDetails questionDetails) {
+        Lesson lesson = lessonRepository.findLessonByLessonId(lessonId);
+        LessonContent lessonContent = lesson.getContent();
+        if (lessonContent.getType().equals("SURVEY")) {
+            Set<Integer> requiredQuestionIds = ((SurveyLessonContent)lessonContent).getQuestionIds();
+            assert (requiredQuestionIds.contains(questionDetails.getQuestionId()));
+            Optional<LessonProgress> lessonProgressOptional = courseProgressRepository.findUnfinishedLessonProgressByUserIdLessonId(userId, lessonId);
+            LessonProgress lessonProgress;
+            if (lessonProgressOptional.isEmpty()) {
+                SurveyProgressDetails surveyProgressDetails = new SurveyProgressDetails();
+                surveyProgressDetails.addAnswer(questionDetails);
+                lessonProgress = new LessonProgress(userId, lessonId, surveyProgressDetails);
+            } else {
+                lessonProgress = lessonProgressOptional.get();
+                LessonProgressDetails details = lessonProgress.getDetails();
+                assert (details.getType().equals("SURVEY"));
+                ((SurveyProgressDetails)details).addAnswer(questionDetails);
+            }
+            assert (lessonProgress.getDetails().getType().equals("SURVEY"));
+            Set<Integer> postedQuestionIds = ((SurveyProgressDetails)lessonProgress.getDetails()).getQuestionIds();
+            if (postedQuestionIds.equals(requiredQuestionIds)) {
+                lessonProgress.setCompletedAt(LocalDateTime.now());
+            }
+            courseProgressRepository.save(lessonProgress);
+        } else {
+            throw new TypeConstraintException("This type of lesson content is not supported");
+        }
     }
 }

@@ -143,7 +143,7 @@ paths:
 
   /progress/lesson/question:
     post:
-      summary: Post answer to a question from survey
+      summary: Post an answer to a question from survey
       operationId: lessonQuestionAnswer
       parameters:
         - $ref: '#/components/parameters/userId'
@@ -406,7 +406,7 @@ components:
         propertyName: type
         mapping:
           single-question: '#/components/schemas/SingleQuestionAnswerDto'
-          multi_question: '#/components/schemas/MultiQuestionContentDto'
+          multi_question: '#/components/schemas/MultiQuestionAnswerDto'
           text_question: '#/components/schemas/TextQuestionAnswerDto'
       required:
         - question-id
@@ -427,7 +427,7 @@ components:
             answer:
               type: integer
 
-    MultiQuestionContentDto:
+    MultiQuestionAnswerDto:
       allOf:
         - $ref: '#/components/schemas/QuestionAnswerDto'
         - type: object

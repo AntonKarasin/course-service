@@ -5,13 +5,13 @@ import ru.be.prog.platform.course.service.course.model.entity.progress.survey.Qu
 
 import java.util.List;
 
-@RequiredArgsConstructor
+@AllArgsConstructor
 @Getter
 @Setter
 @ToString
 @EqualsAndHashCode
 public class MultiQuestionDetails implements QuestionDetails {
-    private List<Integer> answers;
     private final int questionId;
+    private List<Integer> answers;
     private final String type = "multi-question";
 }

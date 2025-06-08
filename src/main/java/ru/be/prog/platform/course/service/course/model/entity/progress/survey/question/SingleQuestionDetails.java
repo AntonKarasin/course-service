@@ -3,13 +3,15 @@ package ru.be.prog.platform.course.service.course.model.entity.progress.survey.q
 import lombok.*;
 import ru.be.prog.platform.course.service.course.model.entity.progress.survey.QuestionDetails;
 
-@RequiredArgsConstructor
+import javax.validation.constraints.NotNull;
+
+@AllArgsConstructor
 @Getter
 @Setter
 @ToString
 @EqualsAndHashCode
 public class SingleQuestionDetails implements QuestionDetails {
-    private int answer;
     private final int questionId;
+    private int answer;
     private final String type = "single-question";
 }

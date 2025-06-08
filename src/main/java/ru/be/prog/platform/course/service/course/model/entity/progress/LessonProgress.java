@@ -39,7 +39,7 @@ public class LessonProgress {
         this.userId = userId;
         this.lessonId = lessonId;
         this.details = details;
-        completedAt = LocalDateTime.now();
+        completedAt = null;
     }
 
     public static final String LESSON_PROGRESS_TABLE = "lesson_progress";

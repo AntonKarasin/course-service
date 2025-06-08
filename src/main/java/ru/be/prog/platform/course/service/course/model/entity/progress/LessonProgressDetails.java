@@ -12,4 +12,5 @@ import ru.be.prog.platform.course.service.course.model.entity.progress.survey.Su
         @JsonSubTypes.Type(value = SurveyProgressDetails.class, name = "SURVEY")
 })
 public interface LessonProgressDetails {
+    String getType();
 }

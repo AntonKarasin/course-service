@@ -109,7 +109,7 @@ public class CourseService {
 
     private LessonDto lessonToDto(String userId, Lesson lesson) {
         String lessonProgress = courseProgressService.getLessonProgress(userId, lesson.getId())
-                .map(it -> it.getCompletedAt().toString())
+                .map(it -> it.getCompletedAt() != null ? it.getCompletedAt().toString() : "")
                 .orElse(null);
         LessonDto lessonDto = new LessonDto(
                 lesson.getId(),

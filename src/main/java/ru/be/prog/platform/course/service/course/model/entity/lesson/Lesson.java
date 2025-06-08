@@ -51,4 +51,5 @@ public class Lesson {
     public static final String LESSON_TYPE = "type";
     public static final String LESSON_CONTENT = "content";
     public static final String LESSON_SUBCHAPTER_ID = "subchapter_id";
+
 }

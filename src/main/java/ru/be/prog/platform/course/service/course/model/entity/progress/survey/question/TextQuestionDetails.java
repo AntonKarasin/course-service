@@ -3,13 +3,13 @@ package ru.be.prog.platform.course.service.course.model.entity.progress.survey.q
 import lombok.*;
 import ru.be.prog.platform.course.service.course.model.entity.progress.survey.QuestionDetails;
 
-@RequiredArgsConstructor
+@AllArgsConstructor
 @Getter
 @Setter
 @ToString
 @EqualsAndHashCode
 public class TextQuestionDetails implements QuestionDetails {
-    private String answer;
     private final int questionId;
+    private String answer;
     private final String type = "text-question";
 }

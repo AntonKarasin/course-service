@@ -54,7 +54,7 @@ public class CourseInitializer {
                 for (int k = 1; k <= size; k++) {
                     Lesson lesson = lessonRepository.save(new Lesson("lesson-" + i + "-" + j + "-" + k, k, "lecture", new SurveyLessonContent(), subchapter.getId()));
                     if (k <= size / 2) {
-                        courseProgressRepository.save(new LessonProgress(INITIAL_USER_ID, INITIAL_MODULE_ID, lesson.getId(), new SurveyProgressDetails()));
+                        courseProgressRepository.save(new LessonProgress(INITIAL_USER_ID, lesson.getId(), new SurveyProgressDetails()));
                     }
                 }
             }
