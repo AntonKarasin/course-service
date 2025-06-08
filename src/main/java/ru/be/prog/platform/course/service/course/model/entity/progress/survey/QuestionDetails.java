@@ -16,4 +16,5 @@ import ru.be.prog.platform.course.service.course.model.entity.progress.survey.qu
         @JsonSubTypes.Type(value = TextQuestionDetails.class, name = "text-question")
 })
 public interface QuestionDetails {
+    int getQuestionId();
 }

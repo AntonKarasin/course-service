@@ -36,7 +36,6 @@ public class LessonProgress {
     private LocalDateTime completedAt;
     
     @Column(LESSON_PROGRESS_DETAILS)
-    @Transient
     private LessonProgressDetails details;
 
     public LessonProgress(String userId, UUID moduleId, UUID lessonId, LessonProgressDetails details) {

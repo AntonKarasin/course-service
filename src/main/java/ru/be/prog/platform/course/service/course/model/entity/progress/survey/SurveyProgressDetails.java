@@ -16,11 +16,8 @@ import java.util.List;
 public class SurveyProgressDetails implements LessonProgressDetails {
 
     private List<QuestionDetails> questionDetails;
-    private Progress progress;
     public SurveyProgressDetails() {
         questionDetails = new ArrayList<QuestionDetails>();
-        progress = new Progress(1, 0);
     }
-    @Transient
     private final String type = "SURVEY";
 }

@@ -19,4 +19,6 @@ import ru.be.prog.platform.course.service.course.model.entity.lesson.content.sur
         @JsonSubTypes.Type(value = TextQuestion.class, name = "text-question"),
 })
 public interface Question {
+    int getId();
+    String getType();
 }

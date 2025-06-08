@@ -6,4 +6,5 @@
 
     <include file="v1/27.01.25-init.sql" relativeToChangelogFile="true"/>
     <include file="v1/10.05.25-add_status_table.sql" relativeToChangelogFile="true"/>
+    <include file="v1/08.06.2025-update-lesson_progress.sql" relativeToChangelogFile="true"/>
 </databaseChangeLog>
