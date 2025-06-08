@@ -144,7 +144,7 @@ paths:
   /progress/lesson/question:
     post:
       summary: Post answer to a question from survey
-      operationId: surveyQuestionAnswer
+      operationId: lessonQuestionAnswer
       parameters:
         - $ref: '#/components/parameters/userId'
         - $ref: '#/components/parameters/lessonId'
