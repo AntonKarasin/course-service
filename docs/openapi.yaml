@@ -141,12 +141,15 @@ paths:
         '500':
           description: Internal server error
 
-  /course/subchapter/survey/answer:
+  /progress/lesson/question:
     post:
       summary: Post answer to a question from survey
-      operationId: surveyAnswer
+      operationId: lessonQuestionAnswer
+      parameters:
+        - $ref: '#/components/parameters/userId'
+        - $ref: '#/components/parameters/lessonId'
       tags:
-        - question
+        - progress
       requestBody:
         required: true
         content:
@@ -184,6 +187,15 @@ components:
       example: "todo"
       in: query
       name: subchapter_id
+      required: true
+      schema:
+        type: string
+        format: uuid
+    lessonId:
+      description: ID урока
+      example: "todo"
+      in: query
+      name: lesson_id
       required: true
       schema:
         type: string
@@ -397,10 +409,10 @@ components:
           multi_question: '#/components/schemas/MultiQuestionContentDto'
           text_question: '#/components/schemas/TextQuestionAnswerDto'
       required:
-        - id
+        - question-id
         - type
       properties:
-        id:
+        question-id:
           type: integer
         type:
           $ref: '#/components/schemas/QuestionType'
