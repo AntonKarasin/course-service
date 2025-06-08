@@ -149,7 +149,7 @@ paths:
         - $ref: '#/components/parameters/userId'
         - $ref: '#/components/parameters/lessonId'
       tags:
-        - question
+        - progress
       requestBody:
         required: true
         content:
