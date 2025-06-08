@@ -26,9 +26,6 @@ public class LessonProgress {
     @Column(LESSON_PROGRESS_USER_ID)
     private String userId;
 
-    @Column(LESSON_PROGRESS_MODULE_ID)
-    private UUID moduleId;
-
     @Column(LESSON_PROGRESS_LESSON_ID)
     private UUID lessonId;
 
@@ -38,9 +35,8 @@ public class LessonProgress {
     @Column(LESSON_PROGRESS_DETAILS)
     private LessonProgressDetails details;
 
-    public LessonProgress(String userId, UUID moduleId, UUID lessonId, LessonProgressDetails details) {
+    public LessonProgress(String userId, UUID lessonId, LessonProgressDetails details) {
         this.userId = userId;
-        this.moduleId = moduleId;
         this.lessonId = lessonId;
         this.details = details;
         completedAt = LocalDateTime.now();
@@ -49,7 +45,6 @@ public class LessonProgress {
     public static final String LESSON_PROGRESS_TABLE = "lesson_progress";
     public static final String LESSON_PROGRESS_ID = "id";
     public static final String LESSON_PROGRESS_USER_ID = "user_id";
-    public static final String LESSON_PROGRESS_MODULE_ID = "module_id";
     public static final String LESSON_PROGRESS_LESSON_ID = "lesson_id";
     public static final String LESSON_PROGRESS_COMPLETED_AT = "completed_at";
     public static final String LESSON_PROGRESS_DETAILS = "details";

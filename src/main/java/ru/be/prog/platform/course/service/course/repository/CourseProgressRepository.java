@@ -16,7 +16,6 @@ public interface CourseProgressRepository extends CrudRepository<LessonProgress,
             SELECT
                 lp.id,
                 lp.user_id,
-                lp.module_id,
                 lp.lesson_id,
                 lp.completed_at,
                 lp.details
@@ -24,6 +23,15 @@ public interface CourseProgressRepository extends CrudRepository<LessonProgress,
             WHERE lp.lesson_id = :lessonId AND lp.user_id = :userId
             """)
     Optional<LessonProgress> findByUserIdAndLessonId(String userId, UUID lessonId);
+
+    @Query("""
+            SELECT lp.*
+            FROM lesson_progress lp
+            WHERE lp.id = lesson_id
+            AND lp.user_id = user_id
+            AND lp.completed_at IS NULL
+            """)
+    Optional<LessonProgress> findUnfinishedLessonProgressByUserIdLessonId(String userId, UUID lessonId);
 
     @Query("""
             SELECT

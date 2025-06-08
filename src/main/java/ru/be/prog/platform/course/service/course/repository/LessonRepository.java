@@ -25,4 +25,11 @@ public interface LessonRepository extends CrudRepository<Lesson, UUID> {
             WHERE m.id = :moduleId
             """)
     Lesson findFirstModuleLesson(UUID moduleId);
+
+    @Query("""
+            SELECT l.*
+            FROM lessons l
+            l.id = lesson_id
+            """)
+    Lesson findLessonByLessonId(UUID lessonId);
 }
