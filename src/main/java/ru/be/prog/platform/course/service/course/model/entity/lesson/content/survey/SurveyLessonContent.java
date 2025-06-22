@@ -12,9 +12,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-@AllArgsConstructor
 @Getter
-@Setter
 @ToString
 @EqualsAndHashCode
 public class SurveyLessonContent implements LessonContent {
@@ -24,6 +22,13 @@ public class SurveyLessonContent implements LessonContent {
         type = "SURVEY";
         questions = new ArrayList<Question>();
     }
+    public SurveyLessonContent(List<Question> questions) {
+        type = "SURVEY";
+        this.questions = questions;
+    }
+    public void addQuestion(Question question) {
+        questions.add(question);
+}
     public Set<Integer> getQuestionIds() {
         return questions.stream().map(Question::getId).collect(Collectors.toSet());
     }

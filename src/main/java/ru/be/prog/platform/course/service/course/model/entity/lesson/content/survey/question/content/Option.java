@@ -8,6 +8,6 @@ import lombok.*;
 @ToString
 @EqualsAndHashCode
 public class Option {
-    private final String id;
+    private final Integer id;
     private final String text;
 }

@@ -27,8 +27,8 @@ public interface CourseProgressRepository extends CrudRepository<LessonProgress,
     @Query("""
             SELECT lp.*
             FROM lesson_progress lp
-            WHERE lp.id = lesson_id
-            AND lp.user_id = user_id
+            WHERE lp.lesson_id = :lessonId
+            AND lp.user_id = :userId
             AND lp.completed_at IS NULL
             """)
     Optional<LessonProgress> findUnfinishedLessonProgressByUserIdLessonId(String userId, UUID lessonId);
