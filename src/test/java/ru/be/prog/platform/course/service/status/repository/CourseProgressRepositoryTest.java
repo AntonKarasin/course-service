@@ -45,6 +45,15 @@ public class CourseProgressRepositoryTest extends AbstractIntegrationTest {
     LessonRepository lessonRepository;
     @BeforeEach
     void repositoryInit() {
+        // Создает module 1
+        // В module 1 создает chapter 1 и chapter 2
+        // В chapter 1 создает subchapter 1 и subchapter 2, В chapter 2 создает subchapter 3
+        // В subchapter 1 создет lesson 1, lesson 2, в subchapter 2 создет lesson 3, lesson 4, в subchapter 4 создет lesson 5
+        // Для lesson 1 и lesson 2 создает свои уникальные SurveyLessonContent, в каждом из которых находится 1 SingleQuestion, 1 MultiQuestion, 1 TextQuestion
+        // Для lesson 1, lesson 2, lesson 3, lesson 4, lesson5 создает свои уникальные LessonProgress
+        // Для каждого LessonProgress создает свой уникальный LessonProgressDetails
+        // Для LessonProgressDetails из lesson 2 добавляет ответы на все вопросы
+        // Для LessonProgress из lesson 2 добавляет время завершения опросника
         Module savedM1 = moduleRepository.save(new Module("module 1"));
 
         Chapter savedC1 = chapterRepository.save(new Chapter("chapter 1", 0, savedM1.getId()));
@@ -52,7 +61,7 @@ public class CourseProgressRepositoryTest extends AbstractIntegrationTest {
 
         Subchapter savedSc1 = subchapterRepository.save(new Subchapter("subchapter 1", 0, savedC1.getId()));
         Subchapter savedSc2 = subchapterRepository.save(new Subchapter("subchapter 2", 0, savedC1.getId()));
-        Subchapter savedSc3 = subchapterRepository.save(new Subchapter("subchapter 1", 0, savedC2.getId()));
+        Subchapter savedSc3 = subchapterRepository.save(new Subchapter("subchapter 3", 0, savedC2.getId()));
 
         Question sq1 = new SingleQuestion(0, Arrays.asList(new Option(0, "option 1"), new Option(1, "option 2")));
         Question sq2 = new SingleQuestion(1, Arrays.asList(new Option(0, "option 1"), new Option(1, "option 2")));
@@ -72,19 +81,24 @@ public class CourseProgressRepositoryTest extends AbstractIntegrationTest {
 
         Lesson savedL1 = lessonRepository.save(new Lesson("lesson 1", 0, "SURVEY", lc1, savedSc1.getId()));
         Lesson savedL2 = lessonRepository.save(new Lesson("lesson 2", 0, "SURVEY", lc2, savedSc1.getId()));
-        Lesson savedL3 = lessonRepository.save(new Lesson("lesson 1", 0, "SURVEY", lc3, savedSc2.getId()));
-        Lesson savedL4 = lessonRepository.save(new Lesson("lesson 2", 0, "SURVEY", lc4, savedSc2.getId()));
-        Lesson savedL5 = lessonRepository.save(new Lesson("lesson 2", 0, "SURVEY", lc5, savedSc3.getId()));
+        Lesson savedL3 = lessonRepository.save(new Lesson("lesson 3", 0, "SURVEY", lc3, savedSc2.getId()));
+        Lesson savedL4 = lessonRepository.save(new Lesson("lesson 4", 0, "SURVEY", lc4, savedSc2.getId()));
+        Lesson savedL5 = lessonRepository.save(new Lesson("lesson 5", 0, "SURVEY", lc5, savedSc3.getId()));
 
+        QuestionDetails answer_1 = new SingleQuestionDetails(0, 0);
+        QuestionDetails answer_2 = new MultiQuestionDetails(0, Arrays.asList(0, 1));
+        QuestionDetails answer_3 = new TextQuestionDetails(0, "answer");
+        List<QuestionDetails> questionDetails2 = Arrays.asList(answer_1, answer_2, answer_3);
 
         LessonProgressDetails lpd1 = new SurveyProgressDetails();
-        LessonProgressDetails lpd2 = new SurveyProgressDetails();
+        LessonProgressDetails lpd2 = new SurveyProgressDetails(questionDetails2);
         LessonProgressDetails lpd3 = new SurveyProgressDetails();
         LessonProgressDetails lpd4 = new SurveyProgressDetails();
         LessonProgressDetails lpd5 = new SurveyProgressDetails();
 
         LessonProgress lp1 = new LessonProgress("admin", savedL1.getId(), lpd1);
         LessonProgress lp2 = new LessonProgress("admin", savedL2.getId(), lpd2);
+        lp2.setCompletedAt(LocalDateTime.now());
         LessonProgress lp3 = new LessonProgress("admin", savedL3.getId(), lpd3);
         LessonProgress lp4 = new LessonProgress("admin", savedL4.getId(), lpd4);
         LessonProgress lp5 = new LessonProgress("admin", savedL5.getId(), lpd5);
@@ -128,18 +142,8 @@ public class CourseProgressRepositoryTest extends AbstractIntegrationTest {
         // Проверяем, что строка таблцы lesson_progress, для которой не был завершен опросник, успешно обнаруживается
         assertThat(lpResultFirst).isEqualTo(lpExpectedFirst);
         LessonProgress lpSecond = allSavedProgressIter.next();
-        SurveyProgressDetails spd = (SurveyProgressDetails)lpSecond.getDetails();
-        // Имитируем добавление ответов во вторую запись таблицы lesson_progress
-        QuestionDetails answer_1 = new SingleQuestionDetails(0, 0);
-        QuestionDetails answer_2 = new MultiQuestionDetails(0, Arrays.asList(0, 1));
-        QuestionDetails answer_3 = new TextQuestionDetails(0, "answer");
-        spd.addAnswer(answer_1);
-        spd.addAnswer(answer_2);
-        spd.addAnswer(answer_3);
-        lpSecond.setCompletedAt(LocalDateTime.now());
-        // Сохраняем изменения
-        courseProgressRepository.save(lpSecond);
         LessonProgress lpResultSecond = courseProgressRepository.findUnfinishedLessonProgressByUserIdLessonId(lpSecond.getUserId(), lpSecond.getLessonId()).orElse(null);
+        // Проверяем, что строка таблцы lesson_progress, для которой был завершен опросник, не обнаруживается
         assertThat(lpResultSecond).isEqualTo(null);
     }
 
@@ -148,18 +152,6 @@ public class CourseProgressRepositoryTest extends AbstractIntegrationTest {
         Iterable<LessonProgress> allSavedProgress = courseProgressRepository.findAll();
         Iterator<LessonProgress> allSavedProgressIter = allSavedProgress.iterator();
         LessonProgress lpFirst = allSavedProgressIter.next();
-        // Проверяем, что строка таблцы lesson_progress, для которой не был завершен опросник, успешно обнаруживается
-        LessonProgress lpSecond = allSavedProgressIter.next();
-        SurveyProgressDetails spd = (SurveyProgressDetails)lpSecond.getDetails();
-        // Имитируем добавление ответов во вторую запись таблицы lesson_progress
-        QuestionDetails answer_1 = new SingleQuestionDetails(0, 0);
-        QuestionDetails answer_2 = new MultiQuestionDetails(0, Arrays.asList(0, 1));
-        QuestionDetails answer_3 = new TextQuestionDetails(0, "answer");
-        spd.addAnswer(answer_1);
-        spd.addAnswer(answer_2);
-        spd.addAnswer(answer_3);
-        lpSecond.setCompletedAt(LocalDateTime.now());
-        courseProgressRepository.save(lpSecond);
         Subchapter subchapter = subchapterRepository.findByLessonId(lpFirst.getLessonId());
         Progress resultProgress = courseProgressRepository.findSubchapterProgress("admin", subchapter.getId());
         Progress expectedProgress = new Progress(2, 1);
@@ -171,18 +163,6 @@ public class CourseProgressRepositoryTest extends AbstractIntegrationTest {
         Iterable<LessonProgress> allSavedProgress = courseProgressRepository.findAll();
         Iterator<LessonProgress> allSavedProgressIter = allSavedProgress.iterator();
         LessonProgress lpFirst = allSavedProgressIter.next();
-        // Проверяем, что строка таблцы lesson_progress, для которой не был завершен опросник, успешно обнаруживается
-        LessonProgress lpSecond = allSavedProgressIter.next();
-        SurveyProgressDetails spd = (SurveyProgressDetails)lpSecond.getDetails();
-        // Имитируем добавление ответов во вторую запись таблицы lesson_progress
-        QuestionDetails answer_1 = new SingleQuestionDetails(0, 0);
-        QuestionDetails answer_2 = new MultiQuestionDetails(0, Arrays.asList(0, 1));
-        QuestionDetails answer_3 = new TextQuestionDetails(0, "answer");
-        spd.addAnswer(answer_1);
-        spd.addAnswer(answer_2);
-        spd.addAnswer(answer_3);
-        lpSecond.setCompletedAt(LocalDateTime.now());
-        courseProgressRepository.save(lpSecond);
         Subchapter subchapter = subchapterRepository.findByLessonId(lpFirst.getLessonId());
         Progress resultProgress = courseProgressRepository.findChapterProgress("admin", subchapter.getChapterId());
         Progress expectedProgress = new Progress(4, 1);
@@ -193,18 +173,6 @@ public class CourseProgressRepositoryTest extends AbstractIntegrationTest {
         Iterable<LessonProgress> allSavedProgress = courseProgressRepository.findAll();
         Iterator<LessonProgress> allSavedProgressIter = allSavedProgress.iterator();
         LessonProgress lpFirst = allSavedProgressIter.next();
-        // Проверяем, что строка таблцы lesson_progress, для которой не был завершен опросник, успешно обнаруживается
-        LessonProgress lpSecond = allSavedProgressIter.next();
-        SurveyProgressDetails spd = (SurveyProgressDetails)lpSecond.getDetails();
-        // Имитируем добавление ответов во вторую запись таблицы lesson_progress
-        QuestionDetails answer_1 = new SingleQuestionDetails(0, 0);
-        QuestionDetails answer_2 = new MultiQuestionDetails(0, Arrays.asList(0, 1));
-        QuestionDetails answer_3 = new TextQuestionDetails(0, "answer");
-        spd.addAnswer(answer_1);
-        spd.addAnswer(answer_2);
-        spd.addAnswer(answer_3);
-        lpSecond.setCompletedAt(LocalDateTime.now());
-        courseProgressRepository.save(lpSecond);
         Subchapter subchapter = subchapterRepository.findByLessonId(lpFirst.getLessonId());
         Chapter chapter = chapterRepository.findById(subchapter.getChapterId()).orElse(null);
         Assertions.assertNotNull(chapter);
