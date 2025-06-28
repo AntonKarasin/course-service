@@ -343,8 +343,8 @@ components:
         propertyName: type
         mapping:
           single-question: '#/components/schemas/SingleQuestionDto'
-          multi_question: '#/components/schemas/MultiQuestionDto'
-          text_question: '#/components/schemas/TextQuestionDto'
+          multi-question: '#/components/schemas/MultiQuestionDto'
+          text-question: '#/components/schemas/TextQuestionDto'
       properties:
         id:
           type: integer
@@ -406,8 +406,8 @@ components:
         propertyName: type
         mapping:
           single-question: '#/components/schemas/SingleQuestionAnswerDto'
-          multi_question: '#/components/schemas/MultiQuestionAnswerDto'
-          text_question: '#/components/schemas/TextQuestionAnswerDto'
+          multi-question: '#/components/schemas/MultiQuestionAnswerDto'
+          text-question: '#/components/schemas/TextQuestionAnswerDto'
       required:
         - question-id
         - type
