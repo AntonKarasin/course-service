@@ -62,6 +62,8 @@ public class CourseProgressService {
 
     public void postQuestionAnswer(String userId, UUID lessonId, QuestionDetails questionDetails) {
         Lesson lesson = lessonRepository.findLessonByLessonId(lessonId);
+        if (lesson == null)
+            return;
         LessonContent lessonContent = lesson.getContent();
         if (lessonContent.getType().equals("SURVEY")) {
             Set<Integer> requiredQuestionIds = ((SurveyLessonContent)lessonContent).getQuestionIds();
