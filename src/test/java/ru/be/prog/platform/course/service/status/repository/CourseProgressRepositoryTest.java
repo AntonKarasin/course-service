@@ -25,7 +25,6 @@ import ru.be.prog.platform.course.service.course.model.entity.progress.survey.qu
 import ru.be.prog.platform.course.service.course.model.entity.progress.survey.question.SingleQuestionDetails;
 import ru.be.prog.platform.course.service.course.model.entity.progress.survey.question.TextQuestionDetails;
 import ru.be.prog.platform.course.service.course.repository.*;
-import ru.be.prog.platform.course.service.status.model.entity.Status;
 
 import java.time.LocalDateTime;
 import java.util.*;

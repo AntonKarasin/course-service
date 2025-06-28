@@ -5,8 +5,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.test.util.ReflectionTestUtils;
-import ru.be.prog.platform.course.service.common.AbstractIntegrationTest;
 import ru.be.prog.platform.course.service.course.model.dto.Progress;
 import ru.be.prog.platform.course.service.course.model.entity.lesson.Chapter;
 import ru.be.prog.platform.course.service.course.model.entity.lesson.Lesson;
@@ -37,7 +35,6 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
